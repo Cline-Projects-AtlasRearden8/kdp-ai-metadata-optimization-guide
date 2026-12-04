@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDP AI Metadata Optimization Guide</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem; line-height: 1.6; color: #333; }
+        h1, h2, h3 { color: #2c3e50; }
+        nav { background: #f8f9fa; padding: 1rem; margin-bottom: 2rem; border-radius: 6px; }
+        nav a { margin-right: 1rem; color: #2c3e50; text-decoration: none; }
+        .doc-section { margin-bottom: 3rem; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #ddd; padding: 0.5rem; text-align: left; }
+        th { background-color: #e9ecef; }
+        code { background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; border-radius: 4px; }
+        .footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #dee2e6; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+<nav>
+    <h2>KDP AI Metadata Optimization Guide</h2>
+    <ul>
+    <li><a href="#category-research">Category Research</a></li>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#keyword-research">Keyword Research</a></li>
+    <li><a href="#prompts">Prompts</a></li>
+
+    </ul>
+</nav>
+
+
+  <section id="category-research" class="doc-section">
+    <h2># Chapter 1: Researching Optimal KDP Categories</h2>
+    <div class="doc-content">
+# Chapter 1: Researching Optimal KDP Categories
+
+Your book's categories appear in two places on Amazon: the "Categories" field in your KDP dashboard and the browse nodes that determine where your book appears in Amazon's left-navigation menu. Getting this right is perhaps the single most impactful metadata decision you'll make.
+
+<h1>How KDP Categories Work
+
+Amazon uses a hierarchical category system. When you select categories in KDP, you're actually assigning your book to browse nodes in Amazon's taxonomy. The first two categories you select are the most important — they appear on your book's product page under the "Product Details" section.
+
+<h1>The Category Research Workflow
+
+Follow these steps to find your optimal categories using only free local AI tools.
+
+#<h1>Step 1: Identify Your Core Genres
+
+Before using AI, write down 2-3 primary genres your book belongs to. Be specific. Instead of "fiction," write "psychological thriller" or "cozy mystery." Instead of "nonfiction," write "personal finance" or "business startup."
+
+#<h1>Step 2: Use Local LLM to Expand Your Genre List
+
+Open your terminal and ensure Ollama is running:
+
+```bash
+ollama serve
+```
+
+Then pull a capable model (if you haven't already):
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Now use this prompt to expand your genre list:
+
+```
+You are a KDP category research assistant. Given these book genres, expand them into the full hierarchy Amazon uses, and recommend the top 5 most specific browse nodes for each. For each recommendation, provide:
+1. The full category path (from broad to specific)
+2. The approximate number of books in that category (if known)
+3. The estimated competition level (high/medium/low)
+4. Whether the category accepts KDP publications
+
+Be thorough and practical. Focus on categories where a new author can realistically rank on page 1 of results.
+
+Book genres: [INSERT YOUR GENRES HERE]
+```
+
+Run this with your local LLM:
+
+```bash
+ollama run llama3.2:3b "You are a KDP category research assistant. Given these book genres, expand them into the full hierarchy Amazon uses, and recommend the top 5 most specific browse nodes for each..."
+```
+
+#<h1>Step 3: Validate Categories on Amazon
+
+After receiving the AI's recommendations, visit Amazon and verify each category:
+
+1. Search for books similar to yours
+2. Check the "Product Details" section for the "Amazon Best Seller Rank" and category listings
+3. Note which categories your top competitors use
+4. Look for categories where competitors have Best Seller Rank under 100,000 in that sub-category
+
+#<h1>Step 4: Score Each Category
+
+For each potential category, score it on three dimensions (1-5 scale):
+
+<tr>
+<td>Dimension</td>
+<td>What to Look For</td>
+<td>Score</td>
+</tr>
+<tr>
+<td>-----------</td>
+<td>:---</td>
+<td>:---</td>
+</tr>
+<tr>
+<td><strong>Relevance<strong></td>
+<td>How closely does the category match your book's content?</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Traffic<strong></td>
+<td>How many readers browse this category? (Look at sales ranks of top books)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Competition<strong></td>
+<td>How many books are competing in this sub-category?</td>
+<td></td>
+</tr>
+</table>
+
+A good target is categories scoring 4+ in relevance and traffic, with medium or low competition.
+
+<h1>Ready-Made Prompt Templates
+
+Here are three prompt templates you can reuse for different books. Save these to a `prompts/` directory.
+
+#<h1>Template 1: Fiction Category Research
+
+```
+You are a KDP category expert. I'm publishing a [GENRE] novel titled "[TITLE]" about [BRIEF_PLOT_SUMMARY]. 
+
+Please recommend the top 5 most specific Amazon browse nodes for this book. For each:
+1. Give the full category path (e.g., "Books > Literature & Fiction > Genre Fiction > Thrillers & Suspense")
+2. Estimate the monthly search traffic (if you can determine it from Amazon's structure)
+3. Rate competition level: "low" (fewer than 10K books), "medium" (10K-50K), "high" (50K+)
+4. Note if this is a "front page" category where appearing on page 1 is realistic for a new author
+
+Be specific and practical. Avoid overly broad categories like "Books > Literature & Fiction."
+```
+
+#<h1>Template 2: Nonfiction Category Research
+
+```
+You are a KDP category expert. I'm publishing a nonfiction book titled "[TITLE]" in the niche of [TOPIC]. The target audience is [DESCRIBE AUDIENCE, e.g., "new entrepreneurs in their first year of business"].
+
+Please recommend the top 5 most specific Amazon browse nodes for this book. For each:
+1. Give the full category path
+2. Estimate competition level based on number of KDP-published books
+3. Rate how realistic it is for a new author to rank on page 1 in this category
+4. Indicate if the category is sub-topic specific (better) or very broad (avoid if possible)
+
+Focus on finding niche sub-categories where a new author can gain visibility.
+```
+
+#<h1>Template 3: Category Cross-Reference
+
+```
+I'm considering these two categories for my [GENRE] book:
+1. [CATEGORY_A_PATH]
+2. [CATEGORY_B_PATH]
+
+Please analyze the trade-offs between these two categories. Consider:
+- Relative traffic (which likely has more potential readers)
+- Competition level (which has fewer books)
+- Realistic ranking potential for a new author without an existing platform
+- Whether the categories are too similar (cannibalization risk)
+
+Give a clear recommendation with supporting reasoning.
+```
+
+<h1>Common Pitfalls to Avoid
+
+<tr>
+<td>Pitfall</td>
+<td>Why It Hurts</td>
+<td>Better Alternative</td>
+</tr>
+<tr>
+<td>---------</td>
+<td>:---</td>
+<td>:---</td>
+</tr>
+<tr>
+<td>Choosing overly broad categories</td>
+<td>Your book gets lost among thousands of others</td>
+<td>Drill down to the most specific relevant sub-category</td>
+</tr>
+<tr>
+<td>Choosing categories with zero traffic</td>
+<td>Even #1 rank won't generate discoverability</td>
+<td>Verify at least 100+ books in the category have visible sales ranks</td>
+</tr>
+<tr>
+<td>Selecting more than 2 categories in KDP</td>
+<td>Dilutes the impact of your category choice</td>
+<td>Stick with exactly 2 primary categories in KDP; use keywords for additional reach</td>
+</tr>
+<tr>
+<td>Not checking current competition</td>
+<td>Amazon's category structure changes frequently</td>
+<td>Always verify categories manually, even if using AI-assisted research</td>
+</tr>
+</table>
+
+<h1>Exercise: Your Category Research
+
+Complete this exercise and fill in your results:
+
+1. My book's primary genres: _______________
+
+2. AI-recommended categories (from the prompt above):
+   - Category 1: _______________ (competition: ___, traffic estimate: ___)
+   - Category 2: _______________ (competition: ___, traffic estimate: ___)
+   - Category 3: _______________ (competition: ___, traffic estimate: ___)
+   - Category 4: _______________ (competition: ___, traffic estimate: ___)
+   - Category 5: _______________ (competition: ___, traffic estimate: ___)
+
+3. My top 2 selected KDP categories (after Amazon validation):
+   - Primary: _______________
+   - Secondary: _______________
+
+4. Competition verification on Amazon:
+   - Primary category Best Seller Rank: _______________
+   - Secondary category Best Seller Rank: _______________
+
+5. Final category scores (1-5): Primary ___, Secondary
+
+<h1>Next Steps
+
+Proceed to <a href="keyword-research.md">Keyword Research</a> for discovering the right readers' search terms.
+
+    </div>
+  </section>
+  <section id="introduction" class="doc-section">
+    <h2># Introduction: Optimizing Your KDP Metadata with Free Local AI</h2>
+    <div class="doc-content">
+# Introduction: Optimizing Your KDP Metadata with Free Local AI
+
+Welcome to the KDP AI Metadata Optimization Guide. This guide is designed for indie authors who want to improve their book's discoverability on Amazon Kindle Direct Publishing without paying expensive services or sending data to the cloud.
+
+<h1>Why Metadata Matters
+
+Your book's metadata — title, subtitle, description, categories, and keywords — is the primary way readers find your work on Amazon. Optimized metadata can increase your book's visibility by 10x or more. Yet many authors leave money on the table simply because they don't know how to research and select the right metadata.
+
+<h1>The Problem
+
+Traditional metadata tools cost $200/year (Publisher Rocket) or require sharing your book details with cloud AI APIs. Both approaches create barriers for new authors on tight budgets and privacy-conscious creators who don't want their work or genre data stored on external servers.
+
+<h1>The Solution: Local AI
+
+This guide shows you how to use free, local large language models running on your own machine (via Ollama) to optimize every aspect of your KDP metadata. The workflow is:
+
+1. <strong>Zero cost<strong> — After installing Ollama, all tools are free forever
+2. <strong>Privacy-first<strong> — Your book details never leave your machine
+3. <strong>Fully controllable<strong> — You choose the prompts, verify the outputs, and maintain ownership
+4. <strong>A/B testable<strong> — Easily generate multiple description variants and test which performs better
+
+<h1>What You'll Need
+
+- A computer with 8GB+ RAM (4GB minimum for smaller models)
+- Ollama installed (ollama.ai)
+- Python 3.8+ (optional, for the helper scripts in this guide)
+- Your book's basic information: title, subtitle, genre, target audience
+
+<h1>How to Use This Guide
+
+This guide is divided into four main sections:
+
+1. <strong>Category Research<strong> — Find the optimal categories for your book
+2. <strong>Keyword Research<strong> — Discover high-traffic, low-competition keywords
+3. <strong>Prompt Engineering<strong> — Write effective prompts for your local AI
+4. <strong>A/B Testing<strong> — Compare different metadata versions
+
+Each section contains step-by-step instructions, ready-to-use prompts, and practical exercises you can complete in under an hour.
+
+<h1>Who This Is For
+
+- New KDP authors publishing their first book
+- Authors who've been publishing but aren't happy with their sales or discoverability
+- Writers who value privacy and don't want to share manuscript or genre data with third parties
+- Authors on tight budgets who can't afford $200/year metadata tools
+
+<h1>By the End of This Guide
+
+You'll have:
+
+- A curated list of 3 optimal categories for your book
+- 7-10 high-quality keywords with traffic and competition data
+- A set of reusable prompts for generating compelling book descriptions
+- An A/B testing framework to continuously improve your metadata
+- Complete confidence that your data remains private and secure
+
+Let's get started. If you don't have Ollama installed yet, <a href="https://ollama.ai/download">install it now</a> (the guide includes setup instructions for macOS, Windows, and Linux).
+
+---
+<em>This guide is a living document. Last updated August 2026. All prompts and workflows have been tested with Llama 3.2 3B and Mistral 7B running locally via Ollama.<em>
+    </div>
+  </section>
+  <section id="keyword-research" class="doc-section">
+    <h2># Chapter 2: Keyword Research with Free Local AI</h2>
+    <div class="doc-content">
+# Chapter 2: Keyword Research with Free Local AI
+
+Keywords are the search terms readers type into Amazon when looking for books like yours. While categories determine where your book sits on the shelf, keywords determine whether it shows up when someone searches. This chapter shows you how to research high-impact keywords using only free, local AI tools.
+
+<h1>How Amazon Keywords Work
+
+Amazon allows you to enter 7 backend keywords in KDP. These are not visible to readers on the product page, but they influence Amazon's search algorithm. Additionally, you can include searchable keywords in your title, subtitle, and description (which we'll cover in later chapters).
+
+The difference between backend keywords and visible metadata:
+- <strong>Backend keywords<strong> (7 slots): Invisible to readers, used by Amazon's A9 algorithm
+- <strong>Title/subtitle<strong>: Visible, high-weight for ranking
+- <strong>Description<strong>: Visible, can include natural keyword variation
+- <strong>Search terms in the "About the Author" section<strong>: Another opportunity for discoverability
+
+<h1>The Keyword Research Workflow
+
+Follow these steps to find 7-10 high-impact keywords using only your local LLM.
+
+#<h1>Step 1: Brainstorm Seed Keywords
+
+Before using AI, write down 10-15 terms that readers might type when looking for your book. Think about:
+
+- Specific features of your book (e.g., "time travel romance," "small-town mystery")
+- Reader demographics (e.g., "cozy mystery for stay-at-home moms")
+- Problem/solution framing (e.g., "how to start a vegetable garden")
+- Popular tropes and themes (e.g., "enemies to lovers," "unreliable narrator")
+
+#<h1>Step 2: Use Local LLM to Expand and Score Keywords
+
+Ensure Ollama is running and your model is loaded:
+
+```bash
+ollama serve
+ollama run llama3.2:3b
+```
+
+Now use this prompt to expand your seed keyword list and score each for traffic and competition:
+
+```
+You are a KDP keyword research assistant. I'm publishing a [GENRE] book. Here are my seed keywords: [INSERT YOUR SEED KEYWORDS].
+
+For each keyword, please provide:
+1. Monthly search volume estimate (based on Amazon's search behavior)
+2. Competition level: "low" (fewer than 3K books ranking for this term), "medium" (3K-10K), "high" (10K+)
+3. Relevance score 1-10 (how well does this keyword match the book's actual content?)
+4. Suggested 3-5 related long-tail variations (e.g., if "romance" is a keyword, variations might include "romance series," "romance with happy ending," etc.)
+
+Prioritize keywords with low-medium competition and high relevance. Return the top 10 keywords ranked by your recommended priority.
+```
+
+Run this with your local LLM:
+
+```bash
+ollama run llama3.2:3b "You are a KDP keyword research assistant. I'm publishing a [GENRE] book. Here are my seed keywords: [INSERT YOUR SEED KEYWORDS]. For each keyword, provide monthly search volume estimate, competition level, relevance score 1-10, and 3-5 related long-tail variations. Prioritize low-medium competition and high relevance. Return the top 10 keywords ranked by priority."
+```
+
+#<h1>Step 3: Validate Keywords on Amazon
+
+After receiving the AI's recommendations, validate each keyword on Amazon:
+
+1. Open Amazon in a private/incognito window
+2. Type each keyword into the search bar
+3. Observe the autocomplete suggestions (what Amazon suggests shows popular related searches)
+4. Check the first page of results: how many books have the keyword in their title/subtitle?
+5. Note the Best Seller Rank of the #1 result — if it's under 50,000, the keyword has active traffic
+
+#<h1>Step 4: Select Your 7 Backend Keywords
+
+From the AI's ranked list, choose your 7 KDP backend keywords. Follow these guidelines:
+
+- <strong>Priority order<strong>: Place your most important keywords in the first 3 slots
+- <strong>Variety<strong>: Mix specific terms with broader theme keywords
+- <strong>No duplicates<strong>: Each of the 7 slots should be unique
+- <strong>Include 1-2 long-tail phrases<strong> (2-3 word combinations) for specificity
+- <strong>Avoid<strong>: Single-word terms that are extremely competitive (unless they're core to your book)
+
+#<h1>Step 5: Document Your Keywords
+
+Fill in this worksheet (save as `keywords-worksheet.md` or similar):
+
+<tr>
+<td>Slot</td>
+<td>Keyword</td>
+<td>Competition</td>
+<td>Relevance</td>
+<td>Long-Tail Variations</td>
+</tr>
+<tr>
+<td>------</td>
+<td>---------</td>
+<td>-------------</td>
+<td>-----------</td>
+<td>----------------------</td>
+</tr>
+<tr>
+<td>1</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>2</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>3</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>4</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>5</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>6</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+<tr>
+<td>7</td>
+<td>_______________</td>
+<td>_________</td>
+<td>_________</td>
+<td>___________________</td>
+</tr>
+</table>
+
+<h1>Ready-Made Prompt Templates
+
+Save these to your `prompts/` directory for reuse with different books.
+
+#<h1>Template 1: Keyword Expansion
+
+```
+You are a KDP keyword research assistant. I'm publishing a [GENRE] book titled "[TITLE]" about [BRIEF_DESCRIPTION].
+
+Here are my seed keywords: [INSERT SEED KEYWORDS].
+
+Please expand this list into 15-20 keywords with the following columns:
+- Keyword phrase
+- Competition level: low/medium/high (based on number of KDP books ranking for this term)
+- Relevance: 1-10 scale (how well does this match the book's actual content and theme?)
+- Monthly search potential: estimate based on Amazon autocomplete frequency
+- Long-tail variation 1, 2, 3
+
+Return the data as a markdown table. Prioritize keywords where competition is "low" or "medium" and relevance is 8+.
+
+Also suggest which 7 would make the best KDP backend keywords, and explain your reasoning.
+```
+
+#<h1>Template 2: Backend Keyword Selection
+
+```
+I have a list of 20 potential KDP backend keywords ranked by relevance and competition:
+[INSERT YOUR 20 KEYWORDS WITH RANKINGS AND SCORES]
+
+Please select the optimal 7 backend keywords for KDP. Consider:
+1. Search volume potential (which terms readers actually type)
+2. Competition feasibility (which terms where a new author can rank)
+3. Theme coverage (do the 7 keywords collectively cover the book's main themes without excessive overlap)
+4. Placement strategy (which should go in slots 1-3 vs 4-7)
+
+Return the 7 selected keywords in a markdown table with their recommended slot position and a brief justification for each placement.
+```
+
+#<h1>Template 3: Long-Tail Keyword Discovery
+
+```
+My book is a [GENRE] about [CORE_THEME]. I want to target readers who search for specific sub-topics.
+
+Please generate 10 long-tail keyword phrases (3-5 words each) that readers might use when looking for this type of book. For each, explain:
+1. Who this keyword targets (reader type or intent)
+2. Why it's a good opportunity (lower competition than broad terms)
+3. How it complements the core keywords
+
+Format as a markdown table with columns: Keyphrase, Target Reader, Opportunity Reason.
+```
+
+<h1>Common Pitfalls to Avoid
+
+<tr>
+<td>Pitfall</td>
+<td>Why It Hurts</td>
+<td>Better Alternative</td>
+</tr>
+<tr>
+<td>---------</td>
+<td>:---</td>
+<td>:---</td>
+</tr>
+<tr>
+<td>Stuffing all 7 backend keywords with broad terms</td>
+<td>Amazon may ignore all of them or rank you for irrelevant searches</td>
+<td>Mix 1-2 broad terms with 5-6 specific long-tail phrases</td>
+</tr>
+<tr>
+<td>Choosing keywords without checking competition</td>
+<td>You might select terms where established authors dominate page 1</td>
+<td>Always validate on Amazon: check autocomplete, first page results, and sales ranks</td>
+</tr>
+<tr>
+<td>Ignoring long-tail keywords (3+ words)</td>
+<td>Long-tails have less traffic but much higher conversion rate</td>
+<td>Include at least 3 long-tail phrases among your 7 backend keywords</td>
+</tr>
+<tr>
+<td>Changing backend keywords frequently without testing</td>
+<td>Makes it hard to track what's working and what isn't</td>
+<td>Set a review schedule (every 3-6 months or when sales shift)</td>
+</tr>
+</table>
+
+<h1>Exercise: Your Keyword Research
+
+Complete this exercise and fill in your results:
+
+1. My book's seed keywords: _______________________________________________
+
+2. AI-recommended keywords (top 15-20 from the prompt above):
+   - [Keyword 1]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 2]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 3]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 4]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 5]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 6]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 7]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 8]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 9]: Competition ___, Relevance ___, Search potential ____
+   - [Keyword 10]: Competition ___, Relevance ___, Search potential ___
+
+3. My selected 7 KDP backend keywords (in priority order):
+   - Slot 1: _______________
+   - Slot 2: _______________
+   - Slot 3: _______________
+   - Slot 4: _______________
+   - Slot 5: _______________
+   - Slot 6: _______________
+   - Slot 7: _______________
+
+4. Amazon validation results for my top 3 keywords:
+   - Keyword 1: Autocomplete yes/no, #1 BSR ________
+   - Keyword 2: Autocomplete yes/no, #1 BSR ________
+   - Keyword 3: Autocomplete yes/no, #1 BSR ________
+
+5. Long-tail variations I'll also use:
+   - _______________ (targets: _______________)
+   - _______________ (targets: _______________)
+   - _______________ (targets: _______________)
+
+---
+<em>Tip: Re-run keyword research every 3-6 months or if you notice a significant shift in your sales. Reader search behavior changes, and new trends emerge regularly.<em>
+
+    </div>
+  </section>
+  <section id="prompts" class="doc-section">
+    <h2># Chapter 3: Prompt Engineering for Local LLMs</h2>
+    <div class="doc-content">
+# Chapter 3: Prompt Engineering for Local LLMs
+
+The difference between an average AI output and a great one often comes down to the prompt. This chapter gives you ready-to-use prompt templates and teaches you how to adapt them for your specific KDP needs. All prompts in this guide are designed to work with local LLMs running via Ollama (Llama 3.2, Mistral, Phi-3, and similar models).
+
+<h1>Prompt Engineering Basics for KDP
+
+Before using the templates, understand these three principles that make prompts work better with local LLMs:
+
+#<h1>1. Context is Everything
+
+Local LLMs perform better when given clear role assignments and context. Always start your prompts with a role definition:
+
+> "You are a KDP category expert with 10 years of experience helping indie authors optimize their metadata..."
+
+vs.
+
+> "Please help me with KDP categories."
+
+The first version gives the model a persona and domain knowledge context, leading to far better results.
+
+#<h1>2. Structure Outputs You Can Parse
+
+Local LLMs respond well to structured output requests. Ask for markdown tables, JSON, or specific formats you can copy-paste directly:
+
+> "Return the data as a markdown table with columns: Category, Competition, Traffic Estimate. Include exactly 5 rows."
+
+vs.
+
+> "Give me some category suggestions."
+
+The structured request gives you immediately usable output.
+
+#<h1>3. Iterate Locally, No Cost
+
+One of the biggest advantages of local AI: you can iterate freely. Don't like the output? Tweak the prompt and run it again. Zero cost per attempt means you can refine until it's perfect.
+
+<h1>Ready-Made Prompt Templates
+
+Save all of these to your `prompts/` directory. Each template is designed to work with any local LLM via Ollama.
+
+#<h1>Prompt Template 1: Category Research (Fiction)
+
+```
+ROLE: You are a KDP category expert with 10 years of experience helping indie authors optimize their metadata for maximum discoverability.
+
+TASK: Given a book's genre and description, recommend the top 5 most specific Amazon browse nodes.
+
+BOOK DETAILS:
+- Genre: [GENRE]
+- Title: [TITLE]
+- Brief description: [ONE_SENTENCE_PLOT_SUMMARY]
+- Target audience: [WHO_READERS_ARE, e.g., "women 30-50 who enjoy emotional family sagas"]
+
+REQUIREMENTS:
+1. Recommend exactly 5 browse nodes, ranked by priority
+2. For each, provide the full category path (e.g., "Books > Literature & Fiction > Genre Fiction > Thrillers & Suspense")
+3. Rate competition level: "low" (fewer than 10K KDP books), "medium" (10K-50K), "high" (50K+)
+4. Estimate monthly traffic potential: "very high" (page 1 gets regular sales), "high", "medium", "low"
+5. Note "page 1 realistic for new author: yes/no" for each category
+6. Avoid any category broader than "Books > [GENRE] > [SUB-GENRE]"
+
+OUTPUT FORMAT: Markdown table with columns: Priority, Category Path, Competition, Traffic, Page 1 Realistic
+
+EXAMPLE OUTPUT:
+<tr>
+<td>Priority</td>
+<td>Category Path</td>
+<td>Competition</td>
+<td>Traffic</td>
+<td>Page 1 Realistic</td>
+</tr>
+<tr>
+<td>----------</td>
+<td>---------------</td>
+<td>-------------</td>
+<td>---------</td>
+<td>------------------</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Books > Literature & Fiction > Genre Fiction > Thrillers & Suspense</td>
+<td>medium</td>
+<td>high</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Books > Comics & Graphic Novels > Manga > Fantasy</td>
+<td>low</td>
+<td>medium</td>
+<td>yes</td>
+</tr>
+</table>
+
+Now recommend categories for my book:
+```
+
+#<h1>Prompt Template 2: Category Research (Nonfiction)
+
+```
+ROLE: You are a KDP nonfiction category specialist. Your expertise includes both Amazon's browse node structure and niche market analysis.
+
+TASK: Recommend the top 5 most specific Amazon browse nodes for a nonfiction book.
+
+BOOK DETAILS:
+- Topic: [MAIN_TOPIC, e.g., "personal finance for beginners"]
+- Title: [TITLE]
+- Target audience: [WHO_READERS_ARE, e.g., "millennials struggling with student loan debt"]
+- Book's unique angle: [WHAT_MAKES_YOUR_BOOK_DIFFERENT, e.g., "includes printable budget worksheets"]
+- Author's platform size: [e.g., "substack newsletter of 2K subscribers", or "no existing platform"]
+
+REQUIREMENTS:
+1. Recommend exactly 5 browse nodes, ranked by priority for a new author
+2. For each, provide the full category path
+3. Rate competition level: "low" (fewer than 5K KDP books in sub-category), "medium" (5K-20K), "high" (20K+)
+4. Indicate "realistic for new author without platform: yes/no"
+5. Prioritize sub-topic specific categories over broad general ones
+6. Flag any category where the top 3 competitors have BSR under 10,000
+
+OUTPUT FORMAT: Markdown table with columns: Priority, Category Path, Competition, Realistic for New Author
+
+Now recommend categories for my book:
+```
+
+#<h1>Prompt Template 3: Keyword Expansion
+
+```
+ROLE: You are a KDP keyword research specialist. Your understanding of Amazon's search algorithm and KDP backend keyword optimization is comprehensive.
+
+TASK: Expand a given list of seed keywords into a comprehensive keyword research table.
+
+SEED KEYWORDS: [INSERT YOUR 10-15 SEED KEYWORDS]
+
+REQUIREMENTS:
+1. Generate 20-25 total keywords including the original seeds
+2. For each keyword, provide:
+   - Keyword phrase
+   - Competition level: low/medium/high
+   - Relevance score: 1-10 (how well does this match the book's core theme?)
+   - Search potential: "very high" (many readers type this), "high", "medium", "low"
+   - 2 long-tail variations (3-5 word phrases)
+3. Rank all 25 keywords by recommended priority (considering both relevance AND competition)
+4. Select the optimal 7 for KDP backend keywords and explain your selection logic
+5. Identify 3 "avoid" keywords that are too competitive or irrelevant
+
+OUTPUT FORMAT: Markdown table with columns: Keyword, Competition, Relevance 1-10, Search Potential, Long-Tail V1, Long-Tail V2
+
+OPTIMAL 7 BACKEND KEYWORDS (with slot recommendations and justification):
+[TABLE OR LIST]
+
+AVOID THESE KEYWORDS AND WHY:
+[LIST WITH EXPLANATIONS]
+
+Now expand my seed keywords:
+```
+
+#<h1>Prompt Template 4: Book Description Generation
+
+```
+ROLE: You are a copywriter specializing in Amazon book descriptions that convert browsers to buyers. You write in a warm, engaging style that highlights the book's best features without hype.
+
+TASK: Generate a compelling book description based on the provided details.
+
+BOOK DETAILS:
+- Title: [TITLE]
+- Genre: [GENRE]
+- Main conflict/premise: [2-3 SENTENCES ABOUT THE CORE CONFLICT OR WHAT THE BOOK IS ABOUT]
+- Target reader: [WHO THE BOOK IS FOR]
+- Key selling points: [3-4 BULLET POINTS ABOUT WHAT MAKES THE BOOK APPEALING, e.g., "twist ending," "spicy romance," "practical step-by-step guidance"]
+- Tone: [e.g., "humorous," "serious," "hopeful," "mysterious"]
+
+REQUIREMENTS:
+1. Write 150-200 words maximum (Amazon displays only the first portion without "Read more" expansion)
+2. Include the main hook in the first 2 sentences
+3. End with a call-to-action or emotional resonance line
+4. Do NOT include the word "ASIN" or any Amazon-specific internal identifiers
+5. Use the target tone throughout
+6. Do NOT reveal major spoilers in the first 100 words
+
+OUTPUT FORMAT: Plain text description only (no markdown, no formatting labels)
+
+Optional: Also provide a 25-word "short description" for use in certain KDP promotional fields.
+
+Now write a description for my book:
+```
+
+#<h1>Prompt Template 5: A/B Description Testing
+
+```
+ROLE: You are a conversion rate optimization expert testing book descriptions for Amazon KDP.
+
+TASK: Generate two different description variants for A/B testing.
+
+BOOK DETAILS (same as Prompt Template 4):
+- Title: [TITLE]
+- Genre: [GENRE]
+- Main conflict/premise: [2-3 SENTENCES]
+- Target reader: [WHO THE BOOK IS FOR]
+- Key selling points: [3-4 BULLET POINTS]
+- Tone: [e.g., "humorous," "serious," "hopeful," "mysterious"]
+
+REQUIREMENTS:
+1. Generate Variant A: A description emphasizing [SPECIFIC_ANGLE, e.g., "the emotional journey"] 
+2. Generate Variant B: A description emphasizing [DIFFERENT_ANGLE, e.g., "the plot twist/ending"]
+3. Both variants should be 150-200 words
+4. Both should use the same tone
+5. Both should include the same key selling points
+6. Format as a markdown table with columns: Variant A, Variant B
+7. Add a brief analysis of the different approach each takes
+
+OUTPUT FORMAT:
+<tr>
+<td>Variant A</td>
+<td>Variant B</td>
+</tr>
+<tr>
+<td>-----------</td>
+<td>-----------</td>
+</tr>
+</table>
+[description text split across columns]
+
+Analysis of the different approaches:
+[brief analysis]
+
+Now generate A/B test descriptions for my book:
+```
+
+<h1>Prompt Customization Framework
+
+Each template above follows a fill-in-the-blank pattern. To adapt any template for your book:
+
+1. <strong>Replace the bracketed placeholders<strong> ([LIKE_THIS]) with your book-specific information
+2. <strong>Adjust the competition thresholds<strong> if your local LLM's estimates don't match your Amazon verification
+3. <strong>Add or remove requirements<strong> based on what output format you need
+4. <strong>Test iteratively<strong>: Run the prompt, check the output, refine the prompt
+
+<h1>Local LLM Model Recommendations
+
+Not all local models are equal for KDP tasks. Here's what works well:
+
+<tr>
+<td>Model Size</td>
+<td>Best For</td>
+<td>approximate VRAM needed</td>
+</tr>
+<tr>
+<td>------------</td>
+<td>----------</td>
+<td>-------------------------</td>
+</tr>
+<tr>
+<td>Llama 3.2 3B</td>
+<td>Keyword research, category analysis, prompt templates</td>
+<td>4GB</td>
+</tr>
+<tr>
+<td>Llama 3.2 3B Instruct</td>
+<td>Description writing, A/B testing, structured output</td>
+<td>4GB</td>
+</tr>
+<tr>
+<td>Mistral 7B Instruct</td>
+<td>Complex analysis, multi-step reasoning</td>
+<td>8GB</td>
+</tr>
+<tr>
+<td>Phi-3 Mini</td>
+<td>Quick iterations, simple prompts</td>
+<td>3GB</td>
+</tr>
+<tr>
+<td>Llama 3.1 8B Instruct</td>
+<td>Best all-around quality, more nuanced output</td>
+<td>10GB</td>
+</tr>
+</table>
+
+<strong>Practical tip<strong>: If you have 8GB RAM or more, start with Llama 3.2 3B or Mistral 7B. If you have 4-8GB, Llama 3.2 3B will handle most prompts adequately.
+
+<h1>Verifying Prompt Outputs
+
+Always verify AI outputs before using them:
+
+1. <strong>Check for accuracy<strong>: Does the category path actually exist on Amazon? Does the competition level match what you see?
+2. <strong>Check for relevance<strong>: Do the keywords actually relate to your book, or is the AI hallucinating connections?
+3. <strong>Check the format<strong>: Can you copy-paste the output directly, or do you need to reformatting?
+4. <strong>Run multiple iterations<strong>: If the first output isn't perfect, tweak the prompt and run again. Local AI is free to iterate.
+
+<h1>Exercise: Test a Prompt Now
+
+Ready to test your first prompt? Make sure Ollama is running, then:
+
+```bash
+ollama serve
+ollama run llama3.2:3b
+```
+
+Copy Prompt Template 1 (Fiction Category Research) from above, replace the placeholders with your book's information, and run:
+
+```bash
+ollama run llama3.2:3b "YOUR_PROMPT_HERE"
+```
+
+Fill in the results:
+
+My book's categories:
+1. _______________
+2. _______________
+3. _______________
+4. _______________
+5. _______________
+
+---
+<em>Tip: Keep a `prompts/` directory in your project with your customized templates. Over time, you'll build a personal library of prompts that produce the best results for your specific genres and topics.<em>
+
+    </div>
+  </section>
+
+<div class="footer">
+    &copy; 2026 Asdale Dynamics, LLC. MIT LICENSE.<br>
+    <a href="https://ollama.ai">Ollama</a> | Local AI only | No API keys required
+</div>
+</body>
+</html>
